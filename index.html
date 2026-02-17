@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story Scroll</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #0f0f0f;
+            color: #f0f0f0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+
+        header h1 {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            letter-spacing: 0.1em;
+            color: #fff;
+        }
+
+        header p {
+            margin-top: 0.5rem;
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Each story section */
+        .story-section {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .story-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Alternate layout on desktop */
+        @media (min-width: 768px) {
+            .story-section {
+                flex-direction: row;
+                align-items: stretch;
+            }
+
+            .story-section:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .story-image {
+            flex: 1;
+            min-height: 50vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            loading: lazy;
+            transition: transform 0.6s ease;
+        }
+
+        .story-section:hover .story-image img {
+            transform: scale(1.03);
+        }
+
+        .story-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 2rem;
+            background: #1a1a1a;
+        }
+
+        .story-number {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .story-title {
+            font-size: clamp(1.4rem, 3vw, 2.4rem);
+            line-height: 1.3;
+            color: #ffffff;
+            margin-bottom: 1.2rem;
+        }
+
+        .story-text {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            line-height: 1.8;
+            color: #cccccc;
+            max-width: 540px;
+        }
+
+        .story-divider {
+            width: 50px;
+            height: 3px;
+            background: #e05c5c;
+            margin: 1.5rem 0;
+            border-radius: 2px;
+        }
+
+        /* Progress bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(to right, #e05c5c, #f0a500);
+            z-index: 999;
+            transition: width 0.2s ease;
+        }
+
+        /* Back to top button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #e05c5c;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            z-index: 998;
+            transition: background 0.3s;
+        }
+
+        #back-to-top:hover {
+            background: #c0392b;
+        }
+
+        #back-to-top.show {
+            display: flex;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+            color: #555;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-bar"></div>
+
+    <header>
+        <h1>Story Scroll</h1>
+        <p>Scroll down to explore stories</p>
+    </header>
+
+    <main id="stories">
+
+        <!-- ============ STORY 1 ============ -->
+        <section class="story-section" aria-label="Story 1">
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop"
+                    alt="Mountain landscape at sunrise" width="900" height="600" loading="eager" />
+            </div>
+            <div class="story-content">
+                <span class="story-number">Story 01</span>
+                <h2 class="story-title">The Mountain That Waited</h2>
+                <div class="story-divider"></div>
+                <p class="story-text">
+                    For centuries, the mountain stood in silence, watching seasons change below.
+                    No one dared climb its peak—until one ordinary morning, when a young girl
+                    laced up her boots and decided today was different. The summit was not just
+                    a destination; it was a conversation with time itself.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ STORY 2 ============ -->
+        <section class="story-section" aria-label="Story 2">
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&auto=format&fit=crop"
+                    alt="Aerial view of a green forest" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="story-content">
+                <span class="story-number">Story 02</span>
+                <h2 class="story-title">Whispers of the Forest</h2>
+                <div class="story-divider"></div>
+                <p class="story-text">
+                    Deep within the canopy, every leaf holds a secret. The forest breathes,
+                    hums, and shifts—a living library of stories written in roots and rain.
+                    Those who listen carefully enough say they can hear the trees speak
+                    in a language older than any written word.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ STORY 3 ============ -->
+        <section class="story-section" aria-label="Story 3">
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop"
+                    alt="Tropical beach with crystal clear water" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="story-content">
+                <span class="story-number">Story 03</span>
+                <h2 class="story-title">The Ocean's Letter</h2>
+                <div class="story-divider"></div>
+                <p class="story-text">
+                    She found the bottle washed ashore on a Tuesday, ordinary in every way
+                    except for the folded paper tucked inside. The letter was addressed
+                    to no one—and somehow, to everyone. It began: <em>"If you are reading this,
+                        the sea decided you were ready."</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ STORY 4 ============ -->
+        <section class="story-section" aria-label="Story 4">
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&auto=format&fit=crop"
+                    alt="City skyline at night" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="story-content">
+                <span class="story-number">Story 04</span>
+                <h2 class="story-title">A City Never Sleeps</h2>
+                <div class="story-divider"></div>
+                <p class="story-text">
+                    Millions of windows. Millions of lives. At 3 AM, the city hums a different
+                    tune—quieter, more honest. A taxi driver, a nurse finishing her shift, a poet
+                    staring at a blank page. The city holds them all, indifferent and intimate
+                    at once, a stage for stories that never make the morning news.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ STORY 5 ============ -->
+        <section class="story-section" aria-label="Story 5">
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&auto=format&fit=crop"
+                    alt="Starry night sky over mountains" width="900" height="600" loading="lazy" />
+            </div>
+            <div class="story-content">
+                <span class="story-number">Story 05</span>
+                <h2 class="story-title">Stars as Witnesses</h2>
+                <div class="story-divider"></div>
+                <p class="story-text">
+                    Every star you see is a postcard from the past—light that left its source
+                    thousands of years ago, arriving just now at your eyes. When you look up,
+                    you're not just stargazing. You're reading history written in photons,
+                    a cosmic archive that asks only one thing: that you pause, and look up.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="back-to-top" aria-label="Back to top">&#8679;</button>
+
+    <footer>
+        <p>&copy; 2026 Story Scroll &mdash; Replace images and text with your own content.</p>
+    </footer>
+
+    <script>
+        // ── Intersection Observer for scroll-in animations ──
+        const sections = document.querySelectorAll('.story-section');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Unobserve after animation fires once
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        sections.forEach(section => observer.observe(section));
+
+        // ── Scroll progress bar ──
+        const progressBar = document.getElementById('progress-bar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressBar.style.width = progress + '%';
+
+            // Back-to-top visibility
+            const backBtn = document.getElementById('back-to-top');
+            if (scrollTop > 400) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        // ── Back to top ──
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>
